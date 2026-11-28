@@ -3,6 +3,7 @@
     "config:base",
     ":semanticCommits"
   ],
+  "postUpdateOptions": ["gomodTidy"],
   "packageRules": [
     {
       "description": "Auto-merge every dependency update once checks pass (fleet policy, same as github>sneat-co/cicd). Later rules in this list still opt specific updates out.",
@@ -66,6 +67,14 @@
       "matchPackageNames": ["github.com/sneat-co/**", "github.com/dal-go/**", "github.com/strongo/**", "github.com/datatug/**", "github.com/ingitdb/**", "github.com/bots-go-framework/**"],
       "matchUpdateTypes": ["digest"],
       "enabled": false
+    },
+    {
+      "description": "Go major updates never auto-merge, ours and third-party alike. Renovate skips go mod tidy on majors (and we do not enable import-path rewriting, which runs an unpinned tool with the bot token), so a major branch fails the go.mod tidy check or needs import changes. Each major gets its own ungrouped PR (groupName/groupSlug cleared), so it never stalls an auto-merging group or another major.",
+      "matchManagers": ["gomod"],
+      "matchUpdateTypes": ["major"],
+      "groupName": null,
+      "groupSlug": null,
+      "automerge": false
     }
   ]
 }
