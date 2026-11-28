@@ -3,7 +3,7 @@
     "config:base",
     ":semanticCommits"
   ],
-  "postUpdateOptions": ["gomodUpdateImportPaths", "gomodTidy"],
+  "postUpdateOptions": ["gomodTidy"],
   "packageRules": [
     {
       "description": "Auto-merge every dependency update once checks pass (fleet policy, same as github>sneat-co/cicd). Later rules in this list still opt specific updates out.",
@@ -69,7 +69,7 @@
       "enabled": false
     },
     {
-      "description": "Third-party Go major updates rewrite .go import paths (gomodUpdateImportPaths), so they open a PR for review instead of auto-merging. Our own modules stay ungated, as the fleet must run their latest release.",
+      "description": "Third-party Go major updates never auto-merge: go mod tidy can rewrite a v2+ bump back to the old major, so the PR must be checked by a person. Our own modules stay ungated, as the fleet must run their latest release.",
       "matchManagers": ["gomod"],
       "matchPackageNames": ["*", "!github.com/sneat-co/**", "!github.com/dal-go/**", "!github.com/strongo/**", "!github.com/datatug/**", "!github.com/ingitdb/**", "!github.com/bots-go-framework/**"],
       "matchUpdateTypes": ["major"],
