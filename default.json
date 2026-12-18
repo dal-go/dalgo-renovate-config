@@ -6,9 +6,10 @@
   "postUpdateOptions": ["gomodTidy"],
   "packageRules": [
     {
-      "description": "Auto-merge every dependency update once checks pass (fleet policy, same as github>sneat-co/cicd). Later rules in this list still opt specific updates out.",
+      "description": "Auto-merge every dependency update once checks pass (fleet policy, same as github>sneat-co/cicd). Rebase behind-base-branch PRs so strict up-to-date rulesets don't stall GitHub auto-merge. Later rules in this list still opt specific updates out.",
       "matchPackageNames": ["*"],
-      "automerge": true
+      "automerge": true,
+      "rebaseWhen": "behind-base-branch"
     },
     {
       "groupName": "go toolchain",
@@ -16,7 +17,8 @@
       "matchPackageNames": ["golang"],
       "separateMinorPatch": true,
       "separateMultipleMajor": true,
-      "automerge": false
+      "automerge": false,
+      "rebaseWhen": "conflicted"
     },
     {
       "groupName": "go toolchain patches",
@@ -55,7 +57,8 @@
       "matchManagers": ["gomod"],
       "matchPackagePatterns": ["^github\\.com/google/go-github(/v[0-9]+)?$"],
       "matchUpdateTypes": ["major"],
-      "automerge": false
+      "automerge": false,
+      "rebaseWhen": "conflicted"
     },
     {
       "description": "Separate PR for every GitHub Actions update",
@@ -75,7 +78,8 @@
       "matchUpdateTypes": ["major"],
       "groupName": null,
       "groupSlug": null,
-      "automerge": false
+      "automerge": false,
+      "rebaseWhen": "conflicted"
     }
   ]
 }
